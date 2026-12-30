@@ -14,11 +14,11 @@ export default function Layout(props: { children: React.ReactNode }) {
       />
       <main className="flex-1">{props.children}</main>
       <Footer
-        builtBy="Stack Auth"
-        builtByLink="https://stack-auth.com/"
+        builtBy="Better Auth"
+        builtByLink="https://better-auth.com/"
         githubLink="https://youtu.be/dQw4w9WgXcQ"
-        twitterLink="https://twitter.com/stack_auth"
-        linkedinLink="linkedin.com/company/stack-auth"
+        twitterLink="https://twitter.com/"
+        linkedinLink="linkedin.com/company/"
       />
     </div>
   );
