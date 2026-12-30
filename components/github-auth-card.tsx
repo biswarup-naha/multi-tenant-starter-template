@@ -263,41 +263,9 @@ export function GitHubAuthCard({
                   ? "Redirecting to GitHub..."
                   : "Continue with GitHub"}
               </Button>
-
-              <div className="rounded-md border bg-muted/40 p-3 text-xs text-muted-foreground">
-                <p className="font-medium text-foreground">
-                  GitHub OAuth callback URL
-                </p>
-                <code className="mt-1 block break-all rounded bg-background px-2 py-1 font-mono text-[11px] text-foreground border">
-                  {callbackUrl}
-                </code>
-              </div>
             </div>
           )}
         </CardContent>
-
-        <CardFooter className="flex-col items-start gap-2 border-t pt-4">
-          <p className="text-xs font-medium text-muted-foreground">
-            Environment checks{missingEnv ? " (action needed)" : ""}
-          </p>
-          <div className="grid w-full grid-cols-1 gap-1.5 sm:grid-cols-2">
-            {envChecks.map((check) => (
-              <div
-                key={check.label}
-                className="flex items-center gap-1.5 text-xs"
-              >
-                {check.configured ? (
-                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
-                ) : (
-                  <XCircle className="h-3.5 w-3.5 shrink-0 text-destructive" />
-                )}
-                <code className="truncate font-mono text-[11px]">
-                  {check.label}
-                </code>
-              </div>
-            ))}
-          </div>
-        </CardFooter>
       </Card>
     </div>
   );

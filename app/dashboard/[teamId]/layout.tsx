@@ -1,9 +1,9 @@
 'use client';
 
 import SidebarLayout, { SidebarItem } from "@/components/sidebar-layout";
-import { SelectedTeamSwitcher, useUser } from "@stackframe/stack";
 import { BadgePercent, BarChart4, Columns3, Globe, Locate, Settings2, ShoppingBag, ShoppingCart, Users } from "lucide-react";
-import { useParams, useRouter } from "next/navigation";
+import Link from "next/link";
+import { useParams } from "next/navigation";
 
 const navigationItems: SidebarItem[] = [
   {
@@ -76,26 +76,21 @@ const navigationItems: SidebarItem[] = [
 
 export default function Layout(props: { children: React.ReactNode }) {
   const params = useParams<{ teamId: string }>();
-  const user = useUser({ or: 'redirect' });
-  const team = user.useTeam(params.teamId);
-  const router = useRouter();
-
-  if (!team) {
-    router.push('/dashboard');
-    return null;
-  }
+  const teamId = params.teamId;
+  const teamName = decodeURIComponent(teamId);
 
   return (
-    <SidebarLayout 
+    <SidebarLayout
       items={navigationItems}
-      basePath={`/dashboard/${team.id}`}
-      sidebarTop={<SelectedTeamSwitcher 
-        selectedTeam={team}
-        urlMap={(team) => `/dashboard/${team.id}`}
-      />}
+      basePath={`/dashboard/${teamId}`}
+      sidebarTop={
+        <Link href="/dashboard" className="font-semibold text-sm truncate hover:underline">
+          {teamName}
+        </Link>
+      }
       baseBreadcrumb={[{
-        title: team.displayName,
-        href: `/dashboard/${team.id}`,
+        title: teamName,
+        href: `/dashboard/${teamId}`,
       }]}
     >
       {props.children}

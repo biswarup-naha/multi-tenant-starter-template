@@ -1,12 +1,11 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { UserButton } from "@stackframe/stack";
 import { LucideIcon, Menu } from "lucide-react";
-import { useTheme } from "next-themes";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { ColorModeSwitcher } from "./color-mode-switcher";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -149,7 +148,6 @@ export default function SidebarLayout(props: {
   basePath: string;
 }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const { resolvedTheme, setTheme } = useTheme();
 
   return (
     <div className="w-full flex">
@@ -185,11 +183,7 @@ export default function SidebarLayout(props: {
             </div>
           </div>
 
-          <UserButton
-            colorModeToggle={() =>
-              setTheme(resolvedTheme === "light" ? "dark" : "light")
-            }
-          />
+          <ColorModeSwitcher />
         </div>
         <div className="flex-grow">{props.children}</div>
       </div>
