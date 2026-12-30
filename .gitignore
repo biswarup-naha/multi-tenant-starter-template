@@ -34,3 +34,13 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+/app/generated/prisma
+
+/app/generated/prisma
+
+/lib/generated/prisma
+
+/v11
+
+.env
